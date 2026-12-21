@@ -1,0 +1,162 @@
+#root {
+  background-color: #0e1f30;
+
+  --common-dark-bg: #152e49;
+  --small-common-dark-bg: #192636ba;
+  --light-col: rgb(0 207 161 / 98%);
+  --large-col: #020c1b;
+  --dark-col: #5a9bc3;
+  --text-light: #ffffffd7;
+  --text-lighter: #ccd6f6e7;
+  --lightest-text: rgb(255, 255, 255);
+  --para-text: #8892b0;
+}
+
+li,
+.--dark-col {
+  font-weight: 500;
+  color: var(--dark-col);
+  transition: color 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+.anch {
+  color: var(--text-lighter);
+}
+.text-light {
+  color: var(--text-light);
+}
+.fixed-anchors a {
+  padding: 10px;
+  transition: all 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+.special-border {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  border-bottom: 0px solid var(--light-col);
+}
+.special-border::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.special-border:hover::after {
+  transform: scaleX(1);
+}
+
+.fixed-anchors a svg {
+  transition:
+    transform 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95),
+    color 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+
+.fixed-anchors a:hover svg {
+  transform: translateY(-3px);
+  color: var(--light-col);
+}
+
+.mail--dark-col {
+  transition:
+    transform 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95),
+    color 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+
+.mail--dark-col:hover {
+  transform: translateY(-3px);
+  color: var(--light-col);
+}
+
+.--light-col {
+  color: var(--light-col);
+  margin-right: 5px;
+  font-weight: 600;
+}
+
+.anch {
+  transition: color 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+
+.anch:hover {
+  color: var(--light-col);
+}
+.btn,
+.btn2 {
+  color: var(--light-col);
+}
+.btn,
+.btn2 {
+  border: 1px solid var(--light-col);
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.6, 0.01, 0.05, 0.95);
+}
+.btn:hover {
+  box-shadow: 3px 3px 0 0 var(--light-col);
+}
+.btn2:hover {
+  box-shadow: 3px 3px 0 0 var(--light-col);
+  transform: translate(-4px, -4px);
+  outline: none;
+}
+
+.btn2:hover {
+  box-shadow: 3px 3px 0 0 var(--light-col);
+  transform: translate(-4px, -4px);
+  outline: none;
+}
+.aboutImg:hover img {
+  mix-blend-mode: normal;
+}
+
+.aboutImg {
+  position: relative;
+  border-radius: 5px;
+  z-index: 1;
+}
+.aboutImg::before {
+  content: "";
+  border-radius: 5px;
+  background-color: var(--small-common-dark-bg);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+.aboutImg::after {
+  content: "";
+  position: absolute;
+  border-radius: 5px;
+  top: 15px;
+  left: 18px;
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--light-col);
+  z-index: -1;
+  transition: transform 0.25s ease-out;
+}
+
+.aboutImg img {
+  border-radius: 5px;
+  transition: 0.15s ease-out;
+}
+
+.aboutImg:hover img {
+  transform: translate(-4px, -4px);
+}
+
+.aboutImg:hover::after {
+  transform: translate(4px, 4px);
+}
+.aboutImg:hover::before {
+  background-color: rgba(255, 255, 255, 0);
+}
